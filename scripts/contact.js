@@ -21,6 +21,15 @@
     if (radio) radio.checked = true;
   }
 
+  // ?dossier=1 : coche la demande de dossier professionnel.
+  if (params.get('dossier') === '1') {
+    subject = 'professionnel';
+    const radio = form.querySelector('#sujet-professionnel');
+    if (radio) radio.checked = true;
+    const box = form.querySelector('#p-dossier');
+    if (box) box.checked = true;
+  }
+
   const sync = () => {
     const chosen = form.querySelector('input[name="sujet"]:checked')?.value;
     form.querySelectorAll('fieldset[data-for]').forEach((fs) => {
